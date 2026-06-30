@@ -1,0 +1,445 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Bridal Diaries Infographic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400;1,500&family=Montserrat:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --gold-primary: #C39F76;
+            --gold-light: #DFD3C3;
+            --gold-dark: #A8865D;
+            --charcoal: #2C2520;
+            --cream-bg: #FAF7F2;
+            --border-color: rgba(195, 159, 118, 0.3);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            width: 1080px;
+            height: 1500px;
+            font-family: 'Montserrat', sans-serif;
+            background: radial-gradient(circle, #FCFAF7 0%, #F3EEE5 100%);
+            color: var(--charcoal);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 55px;
+        }
+
+        /* Full page flatlay backdrop */
+        .backdrop {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-size: cover;
+            background-position: center;
+            opacity: 0.28;
+            z-index: 1;
+            filter: contrast(1.05) saturate(0.95);
+        }
+
+        /* Golden border framing */
+        .frame-border {
+            position: absolute;
+            top: 30px;
+            left: 30px;
+            right: 30px;
+            bottom: 30px;
+            border: 2px solid var(--gold-primary);
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        .frame-inner-border {
+            position: absolute;
+            top: 38px;
+            left: 38px;
+            right: 38px;
+            bottom: 38px;
+            border: 1px solid rgba(195, 159, 118, 0.35);
+            pointer-events: none;
+            z-index: 20;
+        }
+
+        /* Glassmorphic card overlay */
+        .glass-panel {
+            width: 100%;
+            height: 100%;
+            background: rgba(255, 255, 255, 0.74);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            border-radius: 16px;
+            padding: 70px 60px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            z-index: 10;
+            box-shadow: 0 30px 60px rgba(45, 35, 39, 0.08);
+        }
+
+        /* Header section */
+        .header {
+            text-align: center;
+            margin-bottom: 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        .series-tag {
+            font-family: 'Cormorant Garamond', serif;
+            font-style: italic;
+            font-size: 22px;
+            font-weight: 500;
+            color: var(--gold-dark);
+            letter-spacing: 2px;
+            margin-bottom: 5px;
+        }
+
+        .divider-symbol {
+            color: var(--gold-primary);
+            font-size: 15px;
+            letter-spacing: 8px;
+            margin: 10px 0 12px 0;
+            opacity: 0.8;
+            font-family: 'Cormorant Garamond', serif;
+        }
+
+        .title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 64px;
+            font-weight: 500;
+            line-height: 1.1;
+            color: var(--charcoal);
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+
+        .subtitle {
+            font-family: 'Montserrat', sans-serif;
+            font-size: 14px;
+            font-weight: 500;
+            text-transform: uppercase;
+            color: #6C6259;
+            margin-top: 15px;
+            letter-spacing: 3px;
+        }
+
+        /* Content area layout */
+        .content-area {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            margin-bottom: 25px;
+        }
+
+        /* DUAL COLUMN SYSTEM */
+        .content-layout {
+            display: flex;
+            gap: 50px;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+        }
+
+        .text-column {
+            flex: 1;
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .image-column-wrapper {
+            position: relative;
+            padding: 8px;
+            border: 1px solid var(--border-color);
+            border-radius: 18px;
+            flex-shrink: 0;
+            background: rgba(255, 255, 255, 0.4);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.02);
+        }
+
+        .image-column {
+            width: 370px;
+            height: 640px;
+            border-radius: 12px;
+            overflow: hidden;
+            border: 6px solid #FFFFFF;
+            box-shadow: 0 15px 35px rgba(195, 159, 118, 0.15);
+            position: relative;
+            background-color: #FAF6F0;
+        }
+
+        .inset-image {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* CHECKLIST CONTENT */
+        .checklist-section {
+            display: flex;
+            flex-direction: column;
+            gap: 14px;
+        }
+
+        .section-title {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 28px;
+            font-weight: 600;
+            font-style: italic;
+            color: var(--gold-dark);
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 8px;
+            letter-spacing: 1px;
+            margin-bottom: 8px;
+        }
+
+        .check-item {
+            display: flex;
+            align-items: flex-start;
+            gap: 14px;
+            font-size: 16px;
+            line-height: 1.45;
+            font-weight: 400;
+            color: #333333;
+        }
+
+        .check-box {
+            width: 22px;
+            height: 22px;
+            border: 1px solid var(--gold-primary);
+            border-radius: 50%;
+            margin-top: 2px;
+            flex-shrink: 0;
+            background: #FFFDFB;
+            position: relative;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: inset 0 2px 4px rgba(195, 159, 118, 0.1);
+        }
+
+        .check-box::after {
+            content: "✓";
+            color: var(--gold-primary);
+            font-size: 13px;
+            font-weight: 700;
+            opacity: 0.9;
+        }
+
+        /* RECIPE & STEPS CONTENT */
+        .recipe-layout {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .ingredients-row {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 10px;
+            background: rgba(255, 255, 255, 0.4);
+            padding: 15px;
+            border-radius: 12px;
+            border: 1px solid rgba(195, 159, 118, 0.25);
+        }
+
+        .ing-tag {
+            font-size: 13px;
+            font-weight: 500;
+            background: #FFFDFB;
+            padding: 6px 12px;
+            border-radius: 25px;
+            border: 1px solid rgba(195, 159, 118, 0.2);
+            color: #4A4A4A;
+            box-shadow: 0 2px 5px rgba(195, 159, 118, 0.03);
+        }
+
+        .ing-tag strong {
+            color: var(--gold-dark);
+            font-weight: 600;
+        }
+
+        .steps-list {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .step-row {
+            display: flex;
+            gap: 20px;
+            align-items: flex-start;
+        }
+
+        .step-num {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 38px;
+            font-weight: 400;
+            font-style: italic;
+            color: var(--gold-primary);
+            width: 40px;
+            text-align: right;
+            flex-shrink: 0;
+            line-height: 0.8;
+        }
+
+        .step-text {
+            font-size: 15px;
+            line-height: 1.55;
+            color: #333333;
+            border-left: 1px solid var(--border-color);
+            padding-left: 18px;
+            font-weight: 400;
+        }
+
+        /* Footer Branding */
+        .footer {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .badge-tag {
+            font-size: 11px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            text-transform: uppercase;
+            color: #FFF;
+            background: linear-gradient(135deg, #D4B28C 0%, #C39F76 100%);
+            padding: 6px 20px;
+            border-radius: 20px;
+            margin-bottom: 8px;
+            box-shadow: 0 4px 10px rgba(195, 159, 118, 0.2);
+        }
+
+        .brand-handle {
+            font-size: 15px;
+            font-weight: 600;
+            letter-spacing: 3px;
+            color: var(--charcoal);
+            text-transform: uppercase;
+        }
+
+        .cta-sub {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 17px;
+            font-style: italic;
+            color: #8C847E;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Frame Border -->
+    <div class="frame-border"></div>
+    <div class="frame-inner-border"></div>
+
+    <!-- Background Image -->
+    {% if bg_image_base64 %}
+        <div class="backdrop" style="background-image: url('data:image/jpeg;base64,{{ bg_image_base64 }}');"></div>
+    {% else %}
+        <div class="backdrop" style="background-color: var(--cream-bg);"></div>
+    {% endif %}
+
+    <!-- Main Glass Panel -->
+    <div class="glass-panel">
+        
+        <!-- Header -->
+        <div class="header">
+            <div class="series-tag">The Bridal Countdown Diaries</div>
+            <div class="divider-symbol">✧ ✦ ✧</div>
+            <h1 class="title">{{ title }}</h1>
+            {% if subtitle %}
+                <div class="subtitle">{{ subtitle }}</div>
+            {% endif %}
+        </div>
+
+        <!-- Content Area -->
+        <div class="content-area">
+            <div class="content-layout">
+                
+                <!-- Left Column: Content Text -->
+                <div class="text-column">
+                    {% if layout_type == "checklist" %}
+                        <!-- Checklist Grid -->
+                        {% for section in checklist_sections %}
+                            <div class="checklist-section">
+                                <h2 class="section-title">{{ section['title'] }}</h2>
+                                {% for item in section['items'] %}
+                                    <div class="check-item">
+                                        <div class="check-box"></div>
+                                        <div>{{ item }}</div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        {% endfor %}
+                    {% else %}
+                        <!-- Recipe/Steps Layout -->
+                        <div class="recipe-layout">
+                            {% if ingredients %}
+                                <div class="ingredients-row">
+                                    {% for ing in ingredients %}
+                                        <div class="ing-tag">
+                                            <strong>{{ ing.quantity }}</strong> {{ ing.name }}
+                                        </div>
+                                    {% endfor %}
+                                </div>
+                            {% endif %}
+                            
+                            <div class="steps-list">
+                                {% for step in method_steps %}
+                                    <div class="step-row">
+                                        <div class="step-num">{{ "%02d" | format(loop.index) }}</div>
+                                        <div class="step-text">{{ step }}</div>
+                                    </div>
+                                {% endfor %}
+                            </div>
+                        </div>
+                    {% endif %}
+                </div>
+
+                <!-- Right Column: Visual Photo Inset -->
+                {% if inset_image_base64 %}
+                    <div class="image-column-wrapper">
+                        <div class="image-column">
+                            <img src="data:image/jpeg;base64,{{ inset_image_base64 }}" class="inset-image" />
+                        </div>
+                    </div>
+                {% endif %}
+
+            </div>
+        </div>
+
+        <!-- Footer -->
+        <div class="footer">
+            {% if badge %}
+                <div class="badge-tag">{{ badge }}</div>
+            {% endif %}
+            <div class="brand-handle">@{{ username }}</div>
+            <div class="cta-sub">Save this guide for your dream wedding preparation</div>
+        </div>
+
+    </div>
+
+</body>
+</html>

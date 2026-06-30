@@ -1,0 +1,874 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-cream: #FFF9F9;
+            --rose-light: #F5E3E7;
+            --rose-medium: #E5C1CD;
+            --accent-gold: #D4A3B3;
+            --text-dark: #2D2327;
+            --text-muted: #7A6269;
+            --shadow-soft: rgba(45, 35, 39, 0.06);
+            --shadow-medium: rgba(45, 35, 39, 0.12);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1080px;
+            height: 1350px;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            position: relative;
+            overflow: hidden;
+            background-color: #FFF9F9;
+        }
+
+        /* Fullscreen dynamic lifestyle background container */
+        .background-image-container {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 1;
+            background-size: cover;
+            background-position: center;
+            background-repeat: no-repeat;
+        }
+
+        /* Soft vignette overlay for natural shadows and readability */
+        .vignette-overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            background: radial-gradient(circle, rgba(255,249,249,0.1) 30%, rgba(45,35,39,0.18) 100%);
+        }
+
+        /* Apply dynamic CSS blur to background on interior slides */
+        .background-blurred {
+            filter: blur(12px) brightness(0.96) contrast(1.02);
+            transform: scale(1.05); /* Prevent white edges due to blur */
+        }
+
+        /* Layout Main Wrapper */
+        .wrapper {
+            position: relative;
+            z-index: 10;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            padding: 80px 70px;
+        }
+
+        /* Branding element - clean, minimalist, gold/charcoal logo style */
+        .branding {
+            font-size: 1.4rem;
+            font-weight: 500;
+            letter-spacing: 4px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .branding::before {
+            content: "";
+            display: inline-block;
+            width: 8px;
+            height: 8px;
+            border-radius: 50%;
+            background-color: var(--accent-gold);
+        }
+
+        /* ---------------------------------------------------- */
+        /* SLIDE 1: COVER LAYOUT CLASS SPECIFICS                */
+        /* ---------------------------------------------------- */
+
+        .cover-content {
+            display: flex;
+            width: 100%;
+            height: 960px;
+            gap: 40px;
+            margin-top: 20px;
+        }
+
+        /* Left Side Cover - Primary Hook & Checklist */
+        .cover-left {
+            width: 58%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: flex-start;
+        }
+
+        .title-group {
+            display: flex;
+            flex-direction: column;
+            gap: 5px;
+        }
+
+        .title-group h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 4.8rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin: 0;
+            line-height: 1.15;
+            letter-spacing: -1px;
+        }
+
+        /* Handwritten Brush Stroke Highlight */
+        .handwritten-highlight-container {
+            display: inline-block;
+            position: relative;
+            margin: 10px 0;
+        }
+
+        .brush-bg {
+            position: absolute;
+            top: 50%;
+            left: -15px;
+            width: calc(100% + 40px);
+            height: 85px;
+            background-color: var(--rose-medium);
+            transform: translateY(-50%) rotate(-1.5deg);
+            border-radius: 40px 10px 35px 8px;
+            z-index: 1;
+            opacity: 0.9;
+        }
+
+        .handwritten-highlight {
+            font-family: 'Caveat', cursive;
+            font-size: 5.6rem;
+            color: #FFF;
+            position: relative;
+            z-index: 5;
+            padding: 0 10px;
+            font-weight: 700;
+            display: inline-block;
+            transform: rotate(-1deg);
+        }
+
+        .heart-accent {
+            font-size: 2.2rem;
+            color: var(--accent-gold);
+            margin: 15px 0 10px 0;
+            font-weight: 400;
+        }
+
+        .cover-subtitle {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.7rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin: 0 0 45px 0;
+            max-width: 500px;
+            font-weight: 400;
+        }
+
+        /* Beautiful Preview Checklist List */
+        .cover-checklist {
+            display: flex;
+            flex-direction: column;
+            gap: 24px;
+            width: 100%;
+        }
+
+        .checklist-item {
+            display: flex;
+            align-items: center;
+            gap: 20px;
+        }
+
+        .circle-icon {
+            width: 56px;
+            height: 56px;
+            border-radius: 50%;
+            background-color: var(--rose-light);
+            border: 1px solid rgba(229, 193, 205, 0.4);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+            flex-shrink: 0;
+        }
+
+        .circle-icon svg {
+            width: 26px;
+            height: 26px;
+        }
+
+        .item-text {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .item-num-title {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .item-num {
+            font-family: 'Caveat', cursive;
+            font-size: 1.9rem;
+            font-weight: 700;
+            color: var(--accent-gold);
+            width: 24px;
+            height: 24px;
+            background-color: var(--primary-cream);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            box-shadow: 0 4px 10px var(--shadow-soft);
+        }
+
+        .item-title {
+            font-family: 'Inter', sans-serif;
+            font-size: 1.25rem;
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            color: var(--text-dark);
+            text-transform: uppercase;
+        }
+
+        .item-desc {
+            font-size: 1.05rem;
+            color: var(--text-muted);
+            line-height: 1.4;
+            max-width: 420px;
+        }
+
+        /* Right Side Cover - Aesthetic Note Cards */
+        .cover-right {
+            width: 42%;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            align-items: flex-end;
+            padding-top: 50px;
+            padding-bottom: 20px;
+        }
+
+        /* Floating Washi Taped Note Card */
+        .taped-note {
+            background-color: #FCF8F5;
+            padding: 35px;
+            width: 320px;
+            border-radius: 4px;
+            box-shadow: 2px 15px 30px rgba(45, 35, 39, 0.07);
+            position: relative;
+            transform: rotate(-3.5deg);
+            border: 1px solid rgba(229, 193, 205, 0.25);
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+            align-items: center;
+            text-align: center;
+        }
+
+        /* Washi Tape Ribbon Effect */
+        .tape {
+            position: absolute;
+            top: -16px;
+            left: 50%;
+            transform: translateX(-50%) rotate(1deg);
+            width: 95px;
+            height: 28px;
+            background: rgba(229, 193, 205, 0.55);
+            backdrop-filter: blur(1.5px);
+            border-left: 3px dashed rgba(255, 255, 255, 0.3);
+            border-right: 3px dashed rgba(255, 255, 255, 0.3);
+            box-shadow: 0 2px 5px rgba(0,0,0,0.02);
+        }
+
+        .taped-note p {
+            font-family: 'Caveat', cursive;
+            font-size: 2.1rem;
+            line-height: 1.35;
+            color: var(--text-dark);
+            margin: 0;
+            padding-top: 10px;
+            font-weight: 500;
+        }
+
+        .taped-note .small-heart {
+            font-size: 1.4rem;
+            color: var(--accent-gold);
+        }
+
+        /* Floating Torn Paper Note at the bottom */
+        .torn-note {
+            background-color: #FFF;
+            padding: 35px;
+            width: 330px;
+            border-radius: 8px;
+            box-shadow: -2px 18px 35px rgba(45, 35, 39, 0.08);
+            transform: rotate(2deg);
+            border: 1px solid rgba(45, 35, 39, 0.04);
+            position: relative;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .torn-note::after {
+            content: "";
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 100%;
+            height: 6px;
+            background: linear-gradient(135deg, transparent 4px, #FFF 0), linear-gradient(-135deg, transparent 4px, #FFF 0);
+            background-size: 8px 12px;
+        }
+
+        .torn-note p {
+            font-family: 'Caveat', cursive;
+            font-size: 2.05rem;
+            line-height: 1.4;
+            color: var(--text-dark);
+            margin: 0;
+            font-weight: 500;
+        }
+
+        .doodle-flower {
+            align-self: flex-end;
+            color: var(--accent-gold);
+            width: 45px;
+            height: 45px;
+            opacity: 0.85;
+            margin-top: -10px;
+        }
+
+        .doodle-flower svg {
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Bottom highlight brush badge */
+        .bottom-brush-wrapper {
+            width: 100%;
+            display: flex;
+            justify-content: flex-start;
+        }
+
+        .bottom-brush {
+            background-color: rgba(229, 193, 205, 0.35);
+            padding: 12px 30px;
+            border-radius: 30px;
+            font-family: 'Caveat', cursive;
+            font-size: 1.85rem;
+            color: var(--text-dark);
+            font-weight: 700;
+            letter-spacing: 0.5px;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            box-shadow: 0 4px 15px var(--shadow-soft);
+            border: 1px solid rgba(255,255,255,0.4);
+        }
+
+        /* Swipe indicator label */
+        .swipe-indicator {
+            font-size: 1.15rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .swipe-indicator svg {
+            width: 18px;
+            height: 18px;
+            animation: bounceLeftRight 1.5s infinite alternate;
+        }
+
+        @keyframes bounceLeftRight {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(6px); }
+        }
+
+
+        /* ---------------------------------------------------- */
+        /* SLIDES 2-4: INTERACTIVE JOURNAL STEP DETAILS LAYOUT  */
+        /* ---------------------------------------------------- */
+
+        .step-main-content {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 980px;
+            width: 100%;
+            position: relative;
+        }
+
+        /* Centered Semi-Transparent Glassmorphic Card */
+        .step-card {
+            width: 720px;
+            background: rgba(255, 255, 255, 0.76);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.85);
+            border-radius: 40px;
+            padding: 70px 75px;
+            box-shadow: 0 35px 80px rgba(45, 35, 39, 0.08);
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 35px;
+            position: relative;
+            z-index: 15;
+            transform: translateY(10px);
+        }
+
+        .step-badge {
+            background-color: var(--text-dark);
+            color: #FFF;
+            font-size: 1.1rem;
+            font-weight: 600;
+            letter-spacing: 3px;
+            padding: 8px 24px;
+            border-radius: 20px;
+            text-transform: uppercase;
+            box-shadow: 0 8px 20px rgba(45, 35, 39, 0.15);
+        }
+
+        .step-icon-large {
+            width: 110px;
+            height: 110px;
+            border-radius: 50%;
+            background-color: var(--rose-light);
+            border: 2px solid rgba(229, 193, 205, 0.5);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--text-dark);
+            box-shadow: 0 12px 25px rgba(229, 193, 205, 0.25);
+        }
+
+        .step-icon-large svg {
+            width: 52px;
+            height: 52px;
+            stroke-width: 1.25;
+        }
+
+        .step-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.3rem;
+            font-weight: 700;
+            margin: 0;
+            line-height: 1.2;
+            color: var(--text-dark);
+        }
+
+        .step-details {
+            font-family: 'Inter', sans-serif;
+            font-size: 2rem;
+            line-height: 1.6;
+            color: var(--text-muted);
+            margin: 0;
+            max-width: 580px;
+            font-weight: 400;
+        }
+
+        /* Bottom dots list for pagination */
+        .step-dots {
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            margin-top: 10px;
+        }
+
+        .dot {
+            width: 12px;
+            height: 12px;
+            border-radius: 50%;
+            background-color: var(--rose-medium);
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .dot.active {
+            background-color: var(--text-dark);
+            transform: scale(1.35);
+        }
+
+        /* Miniature Corner progress checklist (Spiral Notebook Style) */
+        .progress-notebook {
+            position: absolute;
+            top: 20px;
+            right: 0px;
+            background-color: #FAF6F0;
+            width: 290px;
+            border-radius: 6px;
+            box-shadow: -5px 15px 35px rgba(45, 35, 39, 0.08);
+            border: 1px solid rgba(229, 193, 205, 0.3);
+            padding: 30px 25px 25px 30px;
+            transform: rotate(2.5deg);
+            z-index: 20;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        /* Spiral Ring Accents on notebook left edge */
+        .notebook-spiral {
+            position: absolute;
+            top: 15px;
+            left: -12px;
+            height: calc(100% - 30px);
+            width: 10px;
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+        }
+
+        .notebook-spiral::before {
+            content: "➰\n➰\n➰\n➰\n➰\n➰";
+            white-space: pre;
+            font-size: 1.4rem;
+            line-height: 1.85;
+            color: var(--accent-gold);
+            opacity: 0.85;
+        }
+
+        .notebook-title {
+            font-family: 'Caveat', cursive;
+            font-size: 2.1rem;
+            font-weight: 700;
+            color: var(--text-dark);
+            border-bottom: 1.5px dashed rgba(229, 193, 205, 0.6);
+            padding-bottom: 6px;
+            margin: 0;
+        }
+
+        .notebook-list {
+            list-style: none;
+            padding: 0;
+            margin: 0;
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .notebook-list li {
+            font-family: 'Caveat', cursive;
+            font-size: 1.7rem;
+            color: var(--text-muted);
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            transition: all 0.3s ease;
+        }
+
+        .notebook-list li.checked {
+            color: var(--text-dark);
+            font-weight: 700;
+            text-decoration: line-through;
+            text-decoration-color: var(--accent-gold);
+        }
+
+        .checkbox {
+            width: 20px;
+            height: 20px;
+            border: 1px solid var(--accent-gold);
+            border-radius: 3px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 1.15rem;
+            font-weight: bold;
+            color: var(--text-dark);
+            background-color: #FFF;
+            flex-shrink: 0;
+        }
+
+        .checked .checkbox {
+            background-color: var(--rose-medium);
+            border-color: var(--rose-medium);
+            color: #FFF;
+        }
+
+        .highlight-item {
+            border-top: 1px dashed rgba(229, 193, 205, 0.4);
+            padding-top: 8px;
+            margin-top: 4px;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- 1. The Dynamic Background backdrop image -->
+    <div class="background-image-container {% if not is_cover %}background-blurred{% endif %}" 
+         style="background-image: url('data:image/jpeg;base64,{{ bg_image_base64 }}');">
+    </div>
+
+    <!-- 2. Vignette Layer for Visual Contrast -->
+    <div class="vignette-overlay"></div>
+
+    <!-- 3. Primary Content Wrapper -->
+    <div class="wrapper">
+        
+        <!-- Header: Minimal brand name -->
+        <div class="branding">@{{ username }}</div>
+
+        {% if is_cover %}
+            <!-- ========================================== -->
+            <!-- COVER PAGE (SLIDE 1) CONTENT               -->
+            <!-- ========================================== -->
+            <div class="cover-content">
+                
+                <!-- Left Side: Serif titles + checklist teaser -->
+                <div class="cover-left">
+                    <div class="title-group">
+                        {% set words = structured_data.hook.split(' ') %}
+                        {% if words | length >= 4 %}
+                            <!-- Splitting hook into two serif lines and one large script stroke in the middle -->
+                            <h1>{{ words[0] }} {{ words[1] }}</h1>
+                            <div class="handwritten-highlight-container">
+                                <div class="brush-bg"></div>
+                                <span class="handwritten-highlight">{{ words[2] | replace('-', '') | replace(',', '') }}</span>
+                            </div>
+                            <h1>{{ words[3: ] | join(' ') }}</h1>
+                        {% else %}
+                            <h1>{{ structured_data.hook }}</h1>
+                        {% endif %}
+                    </div>
+                    
+                    <div class="heart-accent">♡</div>
+                    
+                    <p class="cover-subtitle">{{ structured_data.subtitle }}</p>
+
+                    <!-- Preview checklist grid of the steps -->
+                    <div class="cover-checklist">
+                        {% for step in structured_data.slides %}
+                            <div class="checklist-item">
+                                <div class="circle-icon">
+                                    {% if step.icon == 'sun' %}
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                                    {% elif step.icon == 'heart' %}
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                                    {% elif step.icon == 'clock' %}
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                                    {% elif step.icon == 'leaf' %}
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.5 0 8.5C17 15 15 20 11 20Z"/><path d="M19 2L9.8 6.1"/></svg>
+                                    {% elif step.icon == 'sparkles' %}
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 3c.132 3.564 2.436 5.868 6 6-.132 3.564-2.436 5.868-6 6-.132-3.564-2.436-5.868-6-6 .132-3.564 2.436-5.868 6-6zM5 3c.066 1.782 1.218 2.934 3 3-.066 1.782-1.218 2.934-3 3-.066-1.782-1.218-2.934-3-3 .066-1.782 1.218-2.934 3-3zM19 17c.066 1.782 1.218 2.934 3 3-.066 1.782-1.218 2.934-3 3-.066-1.782-1.218-2.934-3-3 .066-1.782 1.218-2.934 3-3z"/></svg>
+                                    {% elif step.icon == 'book' %}
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                                    {% elif step.icon == 'cup' %}
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+                                    {% elif step.icon == 'flower' %}
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2a4 4 0 0 0-4 4c0 1.5.5 3 2 4.5S12 12 12 12s2-1.5 2-1.5 2-3 2-4.5a4 4 0 0 0-4-4Z"/><path d="M12 22a4 4 0 0 0 4-4c0-1.5-.5-3-2-4.5S12 12 12 12s-2 1.5-2 1.5-2 3-2 4.5a4 4 0 0 0 4 4Z"/><path d="M2 12a4 4 0 0 0 4 4c1.5 0 3-.5 4.5-2S12 12 12 12s-1.5-2-1.5-2-3-2-4.5-2a4 4 0 0 0-4 4Z"/><path d="M22 12a4 4 0 0 0-4-4c-1.5 0-3 .5-4.5 2S12 12 12 12s1.5 2 1.5 2 3 2 4.5 2a4 4 0 0 0 4-4Z"/></svg>
+                                    {% else %}
+                                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                                    {% endif %}
+                                </div>
+                                <div class="item-text">
+                                    <div class="item-num-title">
+                                        <span class="item-num">{{ loop.index }}</span>
+                                        <span class="item-title">{{ step.title }}</span>
+                                    </div>
+                                    <span class="item-desc">{{ step.details }}</span>
+                                </div>
+                            </div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Right Side: Washi taped card + torn bottom card -->
+                <div class="cover-right">
+                    
+                    <!-- Top floating taped note card -->
+                    <div class="taped-note">
+                        <div class="tape"></div>
+                        <p>{{ structured_data.quotes[0] }}</p>
+                        <div class="small-heart">♡</div>
+                    </div>
+
+                    <!-- Bottom floating torn quote card -->
+                    <div class="torn-note">
+                        <p>{{ structured_data.quotes[1] }}</p>
+                        <div class="doodle-flower">
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+                                <path d="M12 12c2.5 0 4.5-2 4.5-4.5S14.5 3 12 3 7.5 5 7.5 7.5 9.5 12 12 12Z"/>
+                                <path d="M12 12v9"/>
+                                <path d="M12 15c-1.5 1-3 1.5-4.5 1"/>
+                                <path d="M12 17.5c1.5 1 3 1.5 4.5 1"/>
+                            </svg>
+                        </div>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Footer Cover accent elements -->
+            <div class="bottom-brush-wrapper">
+                <div class="bottom-brush">
+                    <span>Keep going, beautiful. Better days are ahead.</span>
+                    <span style="color: var(--accent-gold);">♡</span>
+                </div>
+            </div>
+
+        {% elif is_cta %}
+            <!-- ========================================== -->
+            <!-- CALL-TO-ACTION CARD (SLIDE 5) CONTENT     -->
+            <!-- ========================================== -->
+            <div class="step-main-content">
+                
+                <!-- Central Glassmorphic CTA Card -->
+                <div class="step-card cta-card">
+                    <span class="step-badge" style="background-color: var(--accent-gold);">SAVE & SHARE</span>
+                    
+                    <div class="step-icon-large" style="background-color: var(--rose-light);">
+                        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 21l-7-5-7 5V5a2 2 0 0 1 2-2h10a2 2 0 0 1 2 2z"/></svg>
+                    </div>
+
+                    <h2 class="step-title">Love This Guide?</h2>
+                    <p class="step-details" style="font-family: 'Caveat', cursive; font-size: 2.3rem; color: var(--text-dark); font-weight: 700; margin-top: -10px;">
+                        Save this post for your next Sunday reset, or share it with a friend who needs a gentle reminder today. ♡
+                    </p>
+
+                    <!-- Indicators -->
+                    <div class="step-dots">
+                        {% for i in range(total_slides) %}
+                            <div class="dot {% if i == 4 %}active{% endif %}"></div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Floating Corner Spiral notebook progress checklist (All Checked!) -->
+                <div class="progress-notebook">
+                    <div class="notebook-spiral"></div>
+                    <div class="notebook-title">Routine complete: ✓</div>
+                    <ul class="notebook-list">
+                        {% for step in structured_data.slides %}
+                            <li class="checked">
+                                <span class="checkbox">✓</span>
+                                <span class="item-label">{{ step.title | title }}</span>
+                            </li>
+                        {% endfor %}
+                        <li class="highlight-item checked">
+                            <span class="checkbox">✓</span>
+                            <span class="item-label">Choose progress ♡</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Footer Step Indicators -->
+            <div class="bottom-brush-wrapper" style="justify-content: flex-end;">
+                <div class="swipe-indicator">
+                    <span style="font-family: 'Caveat', cursive; font-size: 1.7rem; color: var(--accent-gold);">Support our page ♡</span>
+                </div>
+            </div>
+
+        {% else %}
+            <!-- ========================================== -->
+            <!-- INTERACTIVE STEPS (SLIDES 2-4) CONTENT     -->
+            <!-- ========================================== -->
+            <div class="step-main-content">
+                
+                <!-- Central Glassmorphic Card -->
+                <div class="step-card">
+                    <span class="step-badge">STEP {{ step_index + 1 }}</span>
+                    
+                    <div class="step-icon-large">
+                        {% if active_step.icon == 'sun' %}
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
+                        {% elif active_step.icon == 'heart' %}
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M19 14c1.49-1.46 3-3.21 3-5.5A5.5 5.5 0 0 0 16.5 3c-1.76 0-3 .5-4.5 2-1.5-1.5-2.74-2-4.5-2A5.5 5.5 0 0 0 2 8.5c0 2.3 1.5 4.05 3 5.5l7 7Z"/></svg>
+                        {% elif active_step.icon == 'clock' %}
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                        {% elif active_step.icon == 'leaf' %}
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M11 20A7 7 0 0 1 9.8 6.1C15.5 5 17 4.48 19 2c1 2 2 3.5 0 8.5C17 15 15 20 11 20Z"/><path d="M19 2L9.8 6.1"/></svg>
+                        {% elif active_step.icon == 'sparkles' %}
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"><path d="M12 3c.132 3.564 2.436 5.868 6 6-.132 3.564-2.436 5.868-6 6-.132-3.564-2.436-5.868-6-6 .132-3.564 2.436-5.868 6-6zM5 3c.066 1.782 1.218 2.934 3 3-.066 1.782-1.218 2.934-3 3-.066-1.782-1.218-2.934-3-3 .066-1.782-1.218-2.934-3-3zM19 17c.066 1.782 1.218 2.934 3 3-.066 1.782-1.218 2.934-3 3-.066-1.782-1.218-2.934-3-3 .066-1.782-1.218-2.934 3-3z"/></svg>
+                        {% elif active_step.icon == 'book' %}
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M2 3h6a4 4 0 0 1 4 4v14a3 3 0 0 0-3-3H2zM22 3h-6a4 4 0 0 0-4 4v14a3 3 0 0 1 3-3h7z"/></svg>
+                        {% elif active_step.icon == 'cup' %}
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M17 8h1a4 4 0 1 1 0 8h-1M3 8h14v9a4 4 0 0 1-4 4H7a4 4 0 0 1-4-4Z"/><line x1="6" y1="2" x2="6" y2="4"/><line x1="10" y1="2" x2="10" y2="4"/><line x1="14" y1="2" x2="14" y2="4"/></svg>
+                        {% elif active_step.icon == 'flower' %}
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M12 2a4 4 0 0 0-4 4c0 1.5.5 3 2 4.5S12 12 12 12s2-1.5 2-1.5 2-3 2-4.5a4 4 0 0 0-4-4Z"/><path d="M12 22a4 4 0 0 0 4-4c0-1.5-.5-3-2-4.5S12 12 12 12s-2 1.5-2 1.5-2 3-2 4.5a4 4 0 0 0 4 4Z"/><path d="M2 12a4 4 0 0 0 4 4c1.5 0 3-.5 4.5-2S12 12 12 12s-1.5-2-1.5-2-3-2-4.5-2a4 4 0 0 0-4 4Z"/><path d="M22 12a4 4 0 0 0-4-4c-1.5 0-3 .5-4.5 2S12 12 12 12s1.5 2 1.5 2 3 2 4.5 2a4 4 0 0 0 4-4Z"/></svg>
+                        {% else %}
+                            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6L9 17l-5-5"/></svg>
+                        {% endif %}
+                    </div>
+
+                    <h2 class="step-title">{{ active_step.title }}</h2>
+                    <p class="step-details">{{ active_step.details }}</p>
+
+                    <!-- Indicators -->
+                    <div class="step-dots">
+                        {% for i in range(total_slides) %}
+                            <div class="dot {% if i == current_index %}active{% endif %}"></div>
+                        {% endfor %}
+                    </div>
+                </div>
+
+                <!-- Floating Corner Spiral notebook progress checklist -->
+                <div class="progress-notebook">
+                    <div class="notebook-spiral"></div>
+                    <div class="notebook-title">Today, I will: ♡</div>
+                    <ul class="notebook-list">
+                        {% for step in structured_data.slides %}
+                            {% set is_checked = loop.index0 <= step_index %}
+                            <li class="{% if is_checked %}checked{% endif %}">
+                                <span class="checkbox">{% if is_checked %}✓{% endif %}</span>
+                                <span class="item-label">{{ step.title | title }}</span>
+                            </li>
+                        {% endfor %}
+                        
+                        <!-- Extra final item mimicking "Choose progress over perfection" -->
+                        {% set is_final_checked = step_index == 2 %}
+                        <li class="highlight-item {% if is_final_checked %}checked{% endif %}">
+                            <span class="checkbox">{% if is_final_checked %}✓{% endif %}</span>
+                            <span class="item-label">Choose progress ♡</span>
+                        </li>
+                    </ul>
+                </div>
+
+            </div>
+
+            <!-- Footer Step Indicators -->
+            <div class="bottom-brush-wrapper" style="justify-content: flex-end;">
+                <div class="swipe-indicator">
+                    <span>Swipe to continue</span>
+                    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                        <line x1="5" y1="12" x2="19" y2="12"/>
+                        <polyline points="12 5 19 12 12 19"/>
+                    </svg>
+                </div>
+            </div>
+
+        {% endif %}
+
+    </div>
+
+</body>
+</html>

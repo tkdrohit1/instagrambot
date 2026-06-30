@@ -1,0 +1,411 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <title>Aesthetic Infographic</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Inter:wght@400;500;600&family=Playfair+Display:ital,wght@0,400;0,600;0,700;1,400&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            /* Palette 1: Beige & Gold */
+            --bg-beige_gold: #F5EBE6;
+            --accent-beige_gold: #D3C3B9;
+            --circle-beige_gold: #EADFD9;
+            --text-beige_gold: #2D2327;
+            --primary-beige_gold: #D4A3B3;
+
+            /* Palette 2: Pastel Pink */
+            --bg-pastel_pink: #FDF2F4;
+            --accent-pastel_pink: #E5C1CD;
+            --circle-pastel_pink: #F8E3E8;
+            --text-pastel_pink: #3C2E3B;
+            --primary-pastel_pink: #D4A3B3;
+
+            /* Palette 3: Sage Green */
+            --bg-sage_green: #F0F5F1;
+            --accent-sage_green: #C2D3C6;
+            --circle-sage_green: #E1EBE4;
+            --text-sage_green: #2B3D30;
+            --primary-sage_green: #8FBC8F;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            width: 1080px;
+            height: 1500px;
+            font-family: 'Inter', sans-serif;
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            display: flex;
+            flex-direction: column;
+            justify-content: space-between;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Top Header Area */
+        .header {
+            padding: 50px 60px 20px 60px;
+            text-align: center;
+            position: relative;
+            z-index: 10;
+        }
+
+        .header h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 56px;
+            font-weight: 700;
+            letter-spacing: -0.5px;
+            line-height: 1.15;
+            margin-bottom: 8px;
+            color: var(--text-color);
+        }
+
+        .header p {
+            font-family: 'Caveat', cursive;
+            font-size: 32px;
+            color: var(--primary-color);
+            font-weight: 700;
+        }
+
+        /* Main Split Content Area */
+        .content-container {
+            display: flex;
+            flex: 1;
+            padding: 10px 60px 20px 60px;
+            position: relative;
+            z-index: 5;
+            justify-content: space-between;
+        }
+
+        /* Left Side: Step cards */
+        .steps-column {
+            width: 520px;
+            display: flex;
+            flex-direction: column;
+            gap: 15px;
+        }
+
+        .section-header {
+            font-family: 'Playfair Display', serif;
+            font-size: 24px;
+            font-weight: 600;
+            font-style: italic;
+            margin-top: 15px;
+            margin-bottom: 5px;
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-header::after {
+            content: '';
+            flex: 1;
+            height: 1px;
+            background-color: var(--accent-color);
+            opacity: 0.6;
+        }
+
+        .step-card {
+            background: rgba(255, 255, 255, 0.92);
+            border-radius: 16px;
+            padding: 16px 20px;
+            display: flex;
+            align-items: center;
+            gap: 16px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.8);
+            transition: all 0.3s ease;
+        }
+
+        .step-number {
+            width: 42px;
+            height: 42px;
+            border-radius: 50%;
+            background-color: var(--circle-color);
+            color: var(--text-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 18px;
+            font-weight: 600;
+            font-family: 'Playfair Display', serif;
+            flex-shrink: 0;
+        }
+
+        .step-details {
+            flex: 1;
+        }
+
+        .step-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 700;
+            margin-bottom: 4px;
+            color: var(--text-color);
+        }
+
+        .step-desc {
+            font-size: 14px;
+            line-height: 1.45;
+            color: rgba(0, 0, 0, 0.65);
+            font-weight: 500;
+        }
+
+        .step-icon-container {
+            width: 44px;
+            height: 44px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 12px;
+            flex-shrink: 0;
+        }
+
+        .step-icon-container svg {
+            width: 26px;
+            height: 26px;
+            stroke: var(--primary-color);
+            stroke-width: 1.5;
+            fill: none;
+        }
+
+        /* Right Side: Watercolor Illustration & Pro tip */
+        .illustration-column {
+            width: 400px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            position: relative;
+        }
+
+        .main-illustration-wrapper {
+            width: 100%;
+            height: 720px;
+            border-radius: 24px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.05);
+            border: 8px solid rgba(255, 255, 255, 0.9);
+            position: relative;
+            background-color: rgba(255, 255, 255, 0.4);
+        }
+
+        .main-illustration {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+        }
+
+        /* Bottom Taped Card (Beauty Secret) */
+        .taped-card {
+            width: 100%;
+            background: #FFFDF9;
+            border-radius: 4px;
+            padding: 24px;
+            box-shadow: 0 5px 20px rgba(0, 0, 0, 0.04);
+            position: relative;
+            border: 1px solid rgba(0, 0, 0, 0.05);
+            transform: rotate(-1deg);
+            margin-top: 25px;
+        }
+
+        /* Translucent tape overlays */
+        .taped-card::before {
+            content: "";
+            position: absolute;
+            top: -12px;
+            left: 50%;
+            transform: translateX(-50%) rotate(2deg);
+            width: 130px;
+            height: 28px;
+            background: rgba(234, 223, 217, 0.45);
+            backdrop-filter: blur(2px);
+            border-left: 2px dashed rgba(0,0,0,0.05);
+            border-right: 2px dashed rgba(0,0,0,0.05);
+            z-index: 10;
+        }
+
+        .taped-card-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 18px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 1px;
+            text-align: center;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+        }
+
+        .taped-card-content {
+            font-family: 'Caveat', cursive;
+            font-size: 26px;
+            text-align: center;
+            line-height: 1.25;
+            color: var(--text-color);
+            font-weight: 700;
+        }
+
+        /* Footer Area */
+        .footer {
+            padding: 25px 60px 45px 60px;
+            text-align: center;
+            z-index: 10;
+        }
+
+        .footer-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 20px;
+            font-weight: 600;
+            font-style: italic;
+            color: var(--text-color);
+            margin-bottom: 12px;
+        }
+
+        .hashtag-bar {
+            font-size: 14px;
+            color: rgba(0,0,0,0.4);
+            font-weight: 600;
+            letter-spacing: 1.5px;
+            text-transform: uppercase;
+        }
+
+        .sparkle-decor {
+            position: absolute;
+            font-size: 26px;
+            color: var(--primary-color);
+            opacity: 0.35;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sparkle Decorations for brand elegance -->
+    <div class="sparkle-decor" style="top: 80px; left: 80px;">✦</div>
+    <div class="sparkle-decor" style="top: 140px; right: 120px;">✧</div>
+    <div class="sparkle-decor" style="bottom: 150px; left: 100px;">✧</div>
+
+    <!-- Top Header -->
+    <div class="header">
+        <h1>{{ title }}</h1>
+        <p>{{ subtitle }}</p>
+    </div>
+
+    <!-- Split Content Container -->
+    <div class="content-container">
+        
+        <!-- Left Column: Dynamic Instruction boxes -->
+        <div class="steps-column">
+            {% set active_section = "" %}
+            {% for step in steps %}
+                {% if step.section_name != active_section %}
+                    {% set active_section = step.section_name %}
+                    <div class="section-header">✦ {{ step.section_name }}</div>
+                {% endif %}
+                <div class="step-card">
+                    <div class="step-number">{{ "%02d"|format(step.number) }}</div>
+                    <div class="step-details">
+                        <div class="step-title">{{ step.title }}</div>
+                        <div class="step-desc">{{ step.description }}</div>
+                    </div>
+                    <div class="step-icon-container">
+                        {% if step.icon_keyword == "oil" %}
+                            <svg viewBox="0 0 24 24"><path d="M12 2.69l5.66 5.66a8 8 0 1 1-11.31 0z"/></svg>
+                        {% elif step.icon_keyword == "scrub" %}
+                            <svg viewBox="0 0 24 24"><rect x="3" y="6" width="18" height="12" rx="2"/><path d="M7 6v12M17 6v12"/></svg>
+                        {% elif step.icon_keyword == "sleepwear" %}
+                            <svg viewBox="0 0 24 24"><path d="M12 2L9 7h6zm-9 14l1-11h16l1 11a3 3 0 0 1-6 0c0-1-1-1-1-1s-1 0-1 1a3 3 0 0 1-6 0c0-1-1-1-1-1s-1 0-1 1c0 .6.4 1 1 1"/></svg>
+                        {% elif step.icon_keyword == "shampoo" %}
+                            <svg viewBox="0 0 24 24"><path d="M9 22h6V10H9zm3-12V6m0 0a3 3 0 0 0-3-3m3 3h2"/></svg>
+                        {% elif step.icon_keyword == "aloe" %}
+                            <svg viewBox="0 0 24 24"><path d="M12 22s-4-6-4-10c0-4 4-9 4-9s4 5 4 9c0 4-4 10-4 10zM8 12c-2 0-3 1-3 1s1-3 3-5m8 4c2 0 3 1 3 1s-1-3-3-5"/></svg>
+                        {% elif step.icon_keyword == "massage" %}
+                            <svg viewBox="0 0 24 24"><path d="M12 2v4M12 18v4M4 12H2m20 0h-2m-3.5-5.5l-2.8 2.8m-3.4 3.4l-2.8 2.8m0-12l2.8 2.8m3.4 3.4l2.8 2.8"/></svg>
+                        {% elif step.icon_keyword == "wash" %}
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M8 12a4 4 0 0 0 8 0"/></svg>
+                        {% elif step.icon_keyword == "sun" %}
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="5"/><path d="M12 1v2m0 18v2M4.22 4.22l1.42 1.42m12.72 12.72l1.42 1.42M1 12h2m18 0h2m-19.78 7.78l1.42-1.42m12.72-12.72l1.42-1.42"/></svg>
+                        {% elif step.icon_keyword == "heart" %}
+                            <svg viewBox="0 0 24 24"><path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z"/></svg>
+                        {% elif step.icon_keyword == "leaf" %}
+                            <svg viewBox="0 0 24 24"><path d="M2 22c0-5.5 4.5-10 10-10h10V2C12 2 2 12 2 22zM12 12l5 5"/></svg>
+                        {% elif step.icon_keyword == "sparkles" %}
+                            <svg viewBox="0 0 24 24"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg>
+                        {% elif step.icon_keyword == "clock" %}
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="10"/><path d="M12 6v6l4 2"/></svg>
+                        {% elif step.icon_keyword == "cuticle" %}
+                            <svg viewBox="0 0 24 24"><path d="M6 3v18M18 3v18M6 8h12M6 16h12"/></svg>
+                        {% elif step.icon_keyword == "buffer" %}
+                            <svg viewBox="0 0 24 24"><rect x="3" y="8" width="18" height="8" rx="1"/><path d="M7 8v8"/></svg>
+                        {% elif step.icon_keyword == "polish" %}
+                            <svg viewBox="0 0 24 24"><path d="M10 2h4v6h-4zm-2 6h8v14H8z"/></svg>
+                        {% elif step.icon_keyword == "topcoat" %}
+                            <svg viewBox="0 0 24 24"><path d="M12 2a4 4 0 0 0-4 4v16h8V6a4 4 0 0 0-4-4z"/></svg>
+                        {% elif step.icon_keyword == "water" %}
+                            <svg viewBox="0 0 24 24"><path d="M12 2v20M17 5a6 6 0 0 1 0 12m-10-12a6 6 0 0 0 0 12"/></svg>
+                        {% elif step.icon_keyword == "cream" %}
+                            <svg viewBox="0 0 24 24"><path d="M19 22H5V10h14zM8 10V6a4 4 0 0 1 8 0v4"/></svg>
+                        {% elif step.icon_keyword == "balm" %}
+                            <svg viewBox="0 0 24 24"><ellipse cx="12" cy="7" rx="7" ry="3"/><path d="M5 7v10c0 1.7 3.1 3 7 3s7-1.3 7-3V7"/></svg>
+                        {% elif step.icon_keyword == "perfume" %}
+                            <svg viewBox="0 0 24 24"><path d="M7 10h10v12H7zm3-4h4v4h-4zm2-4v4"/></svg>
+                        {% elif step.icon_keyword == "towel" %}
+                            <svg viewBox="0 0 24 24"><rect x="4" y="4" width="16" height="16" rx="2"/><path d="M4 12h16"/></svg>
+                        {% elif step.icon_keyword == "rose" %}
+                            <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="4"/></svg>
+                        {% else %}
+                            <svg viewBox="0 0 24 24"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg>
+                        {% endif %}
+                    </div>
+                </div>
+            {% endfor %}
+        </div>
+
+        <!-- Right Column: Watercolor Art Illustration & Beauty Secret taped note -->
+        <div class="illustration-column">
+            <div class="main-illustration-wrapper">
+                <img class="main-illustration" src="data:image/jpeg;base64,{{ main_illustration }}" alt="Watercolor Art">
+            </div>
+
+            <div class="taped-card">
+                <div class="taped-card-title">
+                    <svg viewBox="0 0 24 24" style="width:18px;height:18px;stroke:var(--primary-color);stroke-width:2;fill:none;display:inline;"><path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"/></svg>
+                    Beauty Secret
+                </div>
+                <div class="taped-card-content">
+                    {{ pro_tip }}
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Bottom Footer area -->
+    <div class="footer">
+        <div class="footer-text">Skip the salon — flawless results at home! ✦</div>
+        <div class="hashtag-bar">#bodycare · #nightroutine · #luxurybeauty · #selfcare</div>
+    </div>
+
+    <!-- CSS Palette Injection to styling values dynamically -->
+    <script>
+        const palette = "{{ palette }}";
+        document.body.style.setProperty('--bg-color', `var(--bg-${palette})`);
+        document.body.style.setProperty('--accent-color', `var(--accent-${palette})`);
+        document.body.style.setProperty('--circle-color', `var(--circle-${palette})`);
+        document.body.style.setProperty('--text-color', `var(--text-${palette})`);
+        document.body.style.setProperty('--primary-color', `var(--primary-${palette})`);
+    </script>
+</body>
+</html>

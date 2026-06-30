@@ -1,0 +1,54 @@
+# Byte-compiled / optimized / DLL files
+__pycache__/
+*.py[cod]
+*$py.class
+
+# C extensions
+*.so
+
+# Distribution / packaging
+.Python
+build/
+develop-eggs/
+dist/
+downloads/
+eggs/
+.eggs/
+lib/
+lib64/
+parts/
+sdist/
+var/
+wheels/
+share/python-wheels/
+*.egg-info/
+.installed.cfg
+*.egg
+
+# Virtual Environment
+venv/
+ENV/
+env/
+
+# Environments & Secrets
+.env
+.venv
+pip-log.txt
+pip-delete-this-directory.txt
+
+# Local Database & Cache
+bot_database.sqlite
+bot_log.txt
+browser_session/
+cookies.json
+cookies.txt
+
+# Rendered Output & Temp files
+output/
+temp_*/
+*.png
+*.jpg
+*.webp
+!templates/*.html
+!background.jpg
+pregenerated_posts/

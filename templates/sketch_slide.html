@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Caveat:wght@400;700&family=Inter:wght@300;400;500;600&family=Playfair+Display:ital,wght@0,600;0,700;1,500;1,600&display=swap" rel="stylesheet">
+    <style>
+        :root {
+            --primary-cream: #FFF9F9;
+            --rose-light: #F5E3E7;
+            --rose-medium: #E5C1CD;
+            --accent-gold: #D4A3B3;
+            --text-dark: #2D2327;
+            --text-muted: #7A6269;
+            --shadow-soft: rgba(45, 35, 39, 0.08);
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 0;
+            width: 1080px;
+            height: 1350px;
+            font-family: 'Inter', sans-serif;
+            color: var(--text-dark);
+            position: relative;
+            overflow: hidden;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background-color: #FFF9F9;
+        }
+
+        /* Fullscreen sketch background */
+        .background {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background-image: url('data:image/jpeg;base64,{{ bg_image_base64 }}');
+            background-size: cover;
+            background-position: center;
+            z-index: 1;
+        }
+
+        /* Semi-transparent warm overlay */
+        .overlay {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, rgba(255, 249, 249, 0.15) 0%, rgba(45, 35, 39, 0.2) 100%);
+            z-index: 2;
+        }
+
+        /* Elegant solid white border creating a framed museum print look */
+        .frame-border {
+            position: absolute;
+            top: 35px;
+            left: 35px;
+            right: 35px;
+            bottom: 35px;
+            border: 2px solid rgba(255, 255, 255, 0.6);
+            pointer-events: none;
+            z-index: 5;
+        }
+
+        /* Main Content Box */
+        .content-wrapper {
+            position: relative;
+            z-index: 10;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: space-between;
+            width: 100%;
+            height: 100%;
+            padding: 90px 70px;
+        }
+
+        .branding {
+            font-size: 1.4rem;
+            font-weight: 500;
+            letter-spacing: 4px;
+            color: var(--text-dark);
+            text-transform: uppercase;
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(5px);
+            padding: 8px 24px;
+            border-radius: 20px;
+            border: 1px solid rgba(255, 255, 255, 0.6);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            box-shadow: 0 4px 12px var(--shadow-soft);
+        }
+
+        .branding::before {
+            content: "";
+            display: inline-block;
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background-color: var(--accent-gold);
+        }
+
+        /* Center Quote Card */
+        .quote-card {
+            background: rgba(255, 255, 255, 0.82);
+            backdrop-filter: blur(25px);
+            -webkit-backdrop-filter: blur(25px);
+            border: 1px solid rgba(255, 255, 255, 0.9);
+            border-radius: 35px;
+            padding: 70px 65px;
+            box-shadow: 0 30px 75px rgba(45, 35, 39, 0.09);
+            width: 780px;
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 30px;
+            transform: translateY(20px);
+        }
+
+        .quote-icon {
+            font-family: 'Playfair Display', serif;
+            font-size: 6rem;
+            color: var(--accent-gold);
+            line-height: 1;
+            height: 40px;
+            margin-top: -20px;
+        }
+
+        .quote-text {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.2rem;
+            font-weight: 600;
+            line-height: 1.35;
+            color: var(--text-dark);
+            margin: 0;
+            letter-spacing: -0.5px;
+        }
+
+        .divider {
+            width: 60px;
+            height: 2px;
+            background-color: var(--accent-gold);
+            margin: 10px 0;
+        }
+
+        .handwritten-caption {
+            font-family: 'Caveat', cursive;
+            font-size: 2.3rem;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin: 0;
+        }
+
+        /* Footer watermark */
+        .footer-watermark {
+            font-size: 1.2rem;
+            font-weight: 600;
+            letter-spacing: 2px;
+            color: rgba(45, 35, 39, 0.7);
+            background: rgba(255, 255, 255, 0.85);
+            backdrop-filter: blur(5px);
+            padding: 6px 20px;
+            border-radius: 15px;
+            text-transform: uppercase;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Fullscreen dynamic sketch background -->
+    <div class="background"></div>
+
+    <!-- Vignette/Light Overlay -->
+    <div class="overlay"></div>
+
+    <!-- Fine frame border -->
+    <div class="frame-border"></div>
+
+    <!-- Foreground Content -->
+    <div class="content-wrapper">
+        
+        <!-- Header Branding -->
+        <div class="branding">@{{ username }}</div>
+
+        <!-- Center Quote Container -->
+        <div class="quote-card">
+            <div class="quote-icon">“</div>
+            <h1 class="quote-text">{{ slide.text }}</h1>
+            <div class="divider"></div>
+            <p class="handwritten-caption">Self-care secrets ♡</p>
+        </div>
+
+        <!-- Footer signature -->
+        <div class="footer-watermark">the aura & glow</div>
+
+    </div>
+
+</body>
+</html>
